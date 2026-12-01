@@ -16,18 +16,20 @@ html(lang="ja")
       p レポート数：
       input(type="number" name="reports" min="0" required)
       br
+      input(type="hidden" name="oneTimeToken" value=oneTimeToken)
       button(type="submit") 課題を登録
       hr
 
-      h2 課題一覧
-
-      each task in tasks
-        p
-        | 科目名：#{task.curriculum}
-        p
-        | 締切：#{task.deadline.toLocaleDateString("ja-JP")}
-        p
-        | レポート数：#{task.reports}
+    h2 課題一覧
+    each task in tasks
+      div
+        p 科目名：#{task.curriculum}
+        p 締切：#{task.deadline.toLocaleDateString("ja-JP")}
+        p レポート数：#{task.reports}
+        form(method="post" action="/tasks/delete")
+          input(type="hidden" name="id" value=task.id)
+          input(type="hidden" name="oneTimeToken" value=oneTimeToken)
+          button(type="submit") 削除
         hr
-        input(type="hidden" name="oneTimeToken" value=oneTimeToken)
+        
       
